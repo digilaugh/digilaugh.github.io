@@ -508,8 +508,11 @@ html{scroll-behavior:smooth}
 @page{margin:18mm 16mm}
 
 @media print{
+  /* :root porte color-scheme dans la feuille de base ; il faut le reprendre ici
+     à la même spécificité, sinon la page garde le canevas sombre du navigateur
+     dans les marges. */
   html{color-scheme:light;background:#fff}
-  :root,html[data-theme="light"]{--bg:#fff;--text:#111;--dim:#333;--muted:#555;--rule:#bbb;--rule-soft:#ddd;--accent:#23666A;--accent-ink:#fff;--sep:#3d4249}
+  :root,html[data-theme="light"]{color-scheme:light;--bg:#fff;--text:#111;--dim:#333;--muted:#555;--rule:#bbb;--rule-soft:#ddd;--accent:#23666A;--accent-ink:#fff;--sep:#3d4249}
   html,body{background:#fff;color:#111}
   body{font-size:10.5pt;line-height:1.5}
   main{padding:0 2mm}
