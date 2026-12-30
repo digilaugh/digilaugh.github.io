@@ -10,6 +10,37 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var still = reduce.matches;
 
+  /* ---------- thème clair / sombre ---------- */
+
+  /* Le choix vit dans localStorage et sur <html data-theme="light">. Le script
+     en tête de page le pose avant le premier rendu ; ici on tient le bouton,
+     son état accessible et la couleur de la barre du navigateur. */
+
+  var THEME_KEY = 'theme';
+  var themeBtn = document.getElementById('theme-toggle');
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function themeNow() {
+    return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+
+  function paintTheme(t) {
+    if (t === 'light') root.setAttribute('data-theme', 'light');
+    else root.removeAttribute('data-theme');
+    if (themeBtn) themeBtn.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
+    if (themeMeta) themeMeta.setAttribute('content', t === 'light' ? '#f7f4ee' : '#0f1113');
+  }
+
+  paintTheme(themeNow());
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = themeNow() === 'light' ? 'dark' : 'light';
+      paintTheme(next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    });
+  }
+
   /* ---------- horloge de Ben Guerir ---------- */
 
   var clockEl = document.getElementById('clock-t');

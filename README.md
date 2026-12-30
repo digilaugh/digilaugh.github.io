@@ -15,7 +15,8 @@ Pas de blog, pas de writeups, pas de framework.
     index.html            la page, seule page du site
     assets/style.css      tout le style, y compris le rendu imprimé
     assets/main.js        le mouvement : révélations au défilement, barre de
-                          progression, repère de section, horloge de Ben Guerir
+                          progression, repère de section, horloge de Ben Guerir,
+                          et le bouton de thème
     assets/favicon.svg    l'icône
     assets/fonts/         quatre woff2, trois familles ; licences dans LICENSES.md
     cv.pdf                le CV en français, une page A4, lié depuis Contact
@@ -29,6 +30,18 @@ chargée à l'exécution, aucune bibliothèque : le site se lit tel quel.
 Le mouvement ne touche que `transform` et `opacity`, et `prefers-reduced-motion`
 donne une version entièrement statique. Le style d'impression est dans
 `assets/style.css` (`@media print`).
+
+## Les deux thèmes
+
+Le sombre est le défaut, quel que soit le réglage du système : la page ne suit
+pas `prefers-color-scheme`. Le bouton « Thème clair » de l'en-tête bascule sur
+le thème clair, et le choix est gardé dans `localStorage` (clé `theme`).
+
+Le thème clair ne change que les valeurs des jetons de couleur dans
+`assets/style.css` (`html[data-theme="light"]`) : mêmes mesures, mêmes polices,
+même mouvement, même rendu imprimé. Le choix stocké est posé sur `<html>` par un
+court script dans le `<head>`, avant le premier rendu, pour que la page
+n'apparaisse jamais dans le mauvais thème au chargement.
 
 ## Publication
 

@@ -41,6 +41,12 @@
   --rule-soft:#1a1e22;
   --accent:#85CED1;
   --accent-soft:rgba(133,206,209,.1);
+  --accent-ink:#0f1113;            /* texte posé sur l'accent */
+  --bar:rgba(15,17,19,.72);
+  --bar-solid:rgba(13,15,17,.94);
+  --sep:#3d4249;
+
+  color-scheme:dark;
 
   /* lettres */
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -61,8 +67,29 @@
   --stagger:70ms;
 }
 
+/* Thème clair : même mise en page, mêmes mesures, autres valeurs. Le choix
+   est écrit sur <html data-theme="light"> par le script en tête de page
+   (avant le premier rendu) puis par le bouton de l'en-tête. Le sombre reste
+   le défaut : rien ici ne suit prefers-color-scheme. */
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f7f4ee;
+  --bg-lift:#efeade;
+  --text:#191a18;
+  --dim:#454743;
+  --muted:#5e6265;
+  --rule:#d9d3c7;
+  --rule-soft:#e6e1d6;
+  --accent:#23666A;
+  --accent-soft:rgba(35,102,106,.07);
+  --accent-ink:#f7f4ee;
+  --bar:rgba(247,244,238,.72);
+  --bar-solid:rgba(247,244,238,.94);
+  --sep:#9c968a;
+}
+
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
 
 body{
   margin:0;
@@ -77,7 +104,7 @@ body{
   overflow-x:hidden;
 }
 
-::selection{background:var(--accent);color:#0f1113}
+::selection{background:var(--accent);color:var(--accent-ink)}
 
 h1,h2,h3{margin:0;font-weight:400;font-family:var(--serif);letter-spacing:-.015em;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
@@ -85,7 +112,7 @@ a{color:inherit}
 
 .skip{
   position:fixed;left:-9999px;top:0;z-index:60;
-  background:var(--accent);color:#0f1113;font-family:var(--mono);
+  background:var(--accent);color:var(--accent-ink);font-family:var(--mono);
   font-size:.75rem;padding:10px 14px;text-decoration:none;
 }
 .skip:focus{left:12px;top:12px}
@@ -96,7 +123,7 @@ a{color:inherit}
 
 .top{
   position:fixed;top:0;left:0;right:0;z-index:30;
-  background:rgba(15,17,19,.72);
+  background:var(--bar);
   -webkit-backdrop-filter:saturate(150%) blur(12px);
   backdrop-filter:saturate(150%) blur(12px);
   transition:background var(--t-mid) var(--e-soft),box-shadow var(--t-mid) var(--e-soft);
@@ -108,11 +135,12 @@ a{color:inherit}
   transition:transform .9s var(--e-out) .1s;
 }
 .top.is-in::after{transform:scaleX(1)}
-.top.is-scrolled{background:rgba(13,15,17,.94)}
+.top.is-scrolled{background:var(--bar-solid)}
 
 .top-inner{
   max-width:var(--wrap);margin:0 auto;padding:0 var(--pad);
   min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  position:relative;
   transition:min-height var(--t-mid) var(--e-soft);
 }
 .top.is-scrolled .top-inner{min-height:52px}
@@ -132,7 +160,7 @@ a{color:inherit}
   50%{opacity:1;transform:scale(1)}
 }
 
-.top nav{display:flex;align-items:center;gap:clamp(10px,2vw,26px)}
+.top nav{display:flex;align-items:center;gap:clamp(10px,2vw,26px);margin-left:auto}
 .top nav a{
   position:relative;
   font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;
@@ -154,6 +182,27 @@ a{color:inherit}
 .top nav a.is-active{color:var(--text)}
 .top nav a.is-active .n{opacity:1}
 .top nav a.is-active::after{transform:scaleX(1)}
+
+/* ---------- bouton de thème ---------- */
+
+.theme{display:none}
+.theme-ready .theme{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-left:2px;padding:5px 10px 5px 9px;
+  border:1px solid var(--rule);background:none;border-radius:0;
+  -webkit-appearance:none;appearance:none;
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--muted);
+  cursor:pointer;white-space:nowrap;
+  transition:color var(--t-fast) var(--e-soft),border-color var(--t-fast) var(--e-soft);
+}
+.theme:hover,.theme:focus-visible{color:var(--text);border-color:var(--accent)}
+.theme-dot{
+  width:6px;height:6px;border:1px solid var(--accent);border-radius:50%;
+  transition:background var(--t-mid) var(--e-soft);
+}
+.theme[aria-pressed="true"]{color:var(--text)}
+.theme[aria-pressed="true"] .theme-dot{background:var(--accent)}
 
 .progress{position:absolute;left:0;right:0;bottom:0;height:1px;overflow:hidden}
 .progress-bar{
@@ -432,6 +481,7 @@ html{scroll-behavior:smooth}
   main{padding-top:74px}
 
   .top-inner{flex-direction:column;align-items:flex-start;gap:0;padding-top:11px;padding-bottom:9px}
+  .theme-ready .theme{position:absolute;right:var(--pad);top:13px;margin-left:0;padding:4px 8px 4px 7px;gap:7px;font-size:.58rem;letter-spacing:.13em}
   .top nav{width:100%;gap:15px;overflow-x:auto;scrollbar-width:none}
   .top nav::-webkit-scrollbar{display:none}
   .top nav a{font-size:.64rem;letter-spacing:.06em;padding-bottom:9px}
@@ -459,7 +509,7 @@ html{scroll-behavior:smooth}
 
 @media print{
   html{color-scheme:light;background:#fff}
-  :root{--bg:#fff;--text:#111;--dim:#333;--muted:#555;--rule:#bbb;--rule-soft:#ddd;--accent:#23666A}
+  :root,html[data-theme="light"]{--bg:#fff;--text:#111;--dim:#333;--muted:#555;--rule:#bbb;--rule-soft:#ddd;--accent:#23666A;--accent-ink:#fff;--sep:#3d4249}
   html,body{background:#fff;color:#111}
   body{font-size:10.5pt;line-height:1.5}
   main{padding:0 2mm}

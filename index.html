@@ -10,6 +10,22 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/PlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Le thème choisi est posé sur <html> avant le premier rendu, donc la page
+   n'apparaît jamais dans le mauvais thème avant de basculer. Le sombre reste
+   le défaut : rien ici ne regarde la préférence du système. */
+(function () {
+  var r = document.documentElement;
+  r.className += ' theme-ready';
+  try {
+    if (localStorage.getItem('theme') === 'light') {
+      r.setAttribute('data-theme', 'light');
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', '#f7f4ee');
+    }
+  } catch (e) {}
+})();
+</script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -25,6 +41,7 @@
       <a href="#formation"><span class="n">03</span><span class="t">Formation</span></a>
       <a href="#contact"><span class="n">04</span><span class="t">Contact</span></a>
     </nav>
+    <button class="theme" id="theme-toggle" type="button" aria-pressed="false"><span class="theme-dot" aria-hidden="true"></span>Thème clair</button>
   </div>
   <div class="progress" aria-hidden="true"><span class="progress-bar" id="progress-bar"></span></div>
 </header>
