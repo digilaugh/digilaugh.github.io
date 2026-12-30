@@ -417,12 +417,6 @@ h3{font-size:clamp(1.26rem,2.2vw,1.55rem);line-height:1.18}
 .hint{color:var(--muted);font-size:.78em}
 .todo{color:var(--accent);opacity:.85}
 
-.colophon{
-  margin-top:clamp(26px,3.6vw,38px);font-family:var(--mono);
-  font-size:.66rem;letter-spacing:.05em;line-height:1.9;color:var(--muted);
-  max-width:48ch;
-}
-
 /* ---------- pied ---------- */
 
 .foot{border-top:1px solid var(--rule)}
@@ -516,7 +510,7 @@ html{scroll-behavior:smooth}
   html,body{background:#fff;color:#111}
   body{font-size:10.5pt;line-height:1.5}
   main{padding:0 2mm}
-  .top,.skip,.colophon,.cue,.clock,.progress{display:none}
+  .top,.skip,.cue,.clock,.progress{display:none}
   h1{font-size:27pt;line-height:1.05}
   h2{font-size:17pt;margin-bottom:8pt}
   h3{font-size:12.5pt}
