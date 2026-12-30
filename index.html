@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ilyas Elqarfi — étudiant en cybersécurité, CMC Marrakech-Safi</title>
+<meta name="description" content="Ilyas Elqarfi, étudiant en deuxième année d'Infrastructure Digitale option Cybersécurité (CMC Marrakech-Safi). Travaux en Python, recherche d'un stage du 19 avril au 19 mai 2027.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0f1113">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/PlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top" id="top">
+  <div class="top-inner">
+    <a class="mark" href="#contenu"><span class="mark-dot" aria-hidden="true"></span>Ilyas Elqarfi</a>
+    <nav aria-label="Sections du site">
+      <a href="#a-propos"><span class="n">01</span><span class="t">À propos</span></a>
+      <a href="#travaux"><span class="n">02</span><span class="t">Travaux</span></a>
+      <a href="#formation"><span class="n">03</span><span class="t">Formation</span></a>
+      <a href="#contact"><span class="n">04</span><span class="t">Contact</span></a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"><span class="progress-bar" id="progress-bar"></span></div>
+</header>
+
+<main id="contenu">
+
+  <!-- 01 -->
+  <section class="sec sec-about" id="a-propos">
+    <div class="rail">
+      <span class="rail-in"><span class="rail-n">01</span><span class="rail-t">À propos</span></span>
+    </div>
+
+    <div class="col">
+      <h1 class="h1">
+        <span class="h1-line"><span class="h1-w">Ilyas</span></span>
+        <span class="h1-line"><span class="h1-w">Elqarfi</span></span>
+      </h1>
+
+      <p class="lede">Étudiant en deuxième année d'Infrastructure Digitale, option Cybersécurité.</p>
+
+      <div class="meta">
+        <span>Ben Guerir, Maroc</span>
+        <span class="sep">·</span>
+        <span>CMC Marrakech-Safi</span>
+        <span class="sep">·</span>
+        <span>Diplôme en 2027</span>
+        <span class="clock" id="clock" title="Heure locale à Ben Guerir"><span class="clock-dot" aria-hidden="true"></span><span class="clock-t" id="clock-t">--:--:--</span></span>
+      </div>
+    <div class="cue" aria-hidden="true">
+      <span class="cue-line"><span class="cue-fill" id="cue-fill"></span></span>
+      <span class="cue-t">Défiler</span>
+    </div>
+
+      <div class="about-grid">
+        <div class="prose">
+          <p data-reveal style="--i:0">Je suis en deuxième année à la Cité des Métiers et des Compétences (CMC) de Marrakech-Safi, filière Infrastructure Digitale, option Cybersécurité. Le diplôme est prévu pour 2027.</p>
+          <p data-reveal style="--i:1">Cette page rassemble ce que j'ai construit jusqu'ici : trois travaux faits en cours ou dans mon laboratoire personnel, sur mes propres machines. Je les décris tels qu'ils sont, sans les gonfler.</p>
+          <p data-reveal style="--i:2">Je débute. Je n'ai pas encore travaillé sur un réseau de production, et je ne me présente pas comme analyste SOC ni comme pentester. En ce moment j'apprends les bases du réseau, la lecture de journaux, et l'écriture de scripts Python qui tiennent debout. Je cherche un stage pour voir ce métier pour de vrai.</p>
+        </div>
+
+        <div class="spec-wrap">
+          <dl class="spec">
+            <div data-reveal style="--i:0"><dt>Statut</dt><dd>Étudiant, 2<sup>e</sup> année</dd></div>
+            <div data-reveal style="--i:1"><dt>Filière</dt><dd>Infrastructure Digitale, option Cybersécurité (IDOCS)</dd></div>
+            <div data-reveal style="--i:2"><dt>Établissement</dt><dd>Cité des Métiers et des Compétences (CMC), Marrakech-Safi</dd></div>
+            <div data-reveal style="--i:3"><dt>Diplôme</dt><dd>2027</dd></div>
+            <div data-reveal style="--i:4"><dt>Recherche</dt><dd>Stage du 19 avril au 19 mai 2027</dd></div>
+            <div data-reveal style="--i:5"><dt>Domaines</dt><dd>Supervision SOC <span class="sep">·</span> Test d'intrusion</dd></div>
+            <div data-reveal style="--i:6"><dt>Langues</dt><dd>Arabe C2 <span class="sep">·</span> Français B1 <span class="sep">·</span> Anglais B2</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 02 -->
+  <section class="sec" id="travaux">
+    <div class="rail">
+      <span class="rail-in"><span class="rail-n">02</span><span class="rail-t">Travaux</span></span>
+    </div>
+    <div class="col">
+      <h2 data-reveal style="--i:0">Travaux</h2>
+      <p class="intro" data-reveal style="--i:1">Trois travaux, décrits sans emphase : ce qu'ils font, avec quoi, et ce qu'ils ne font pas. Aucun n'a tourné sur un réseau de production.</p>
+
+      <article class="work" data-reveal style="--i:0">
+        <div class="work-main">
+          <p class="work-n">T.01</p>
+          <h3>l1triage — triage de journaux pour un poste SOC</h3>
+          <p class="work-p">Un outil en ligne de commande qui prend des journaux et en sort les événements qui méritent un coup d'œil. Les treize règles de détection sont des données et non du code : chacune vit dans un fichier JSON, ce qui permet de les modifier sans toucher au programme. L'outil rend ensuite un rapport, plutôt qu'un mur de lignes.</p>
+        </div>
+        <div class="work-side">
+          <p class="stack">Python<br>jeu de règles JSON<br>13 règles de détection<br>ligne de commande</p>
+        </div>
+      </article>
+
+      <article class="work" data-reveal style="--i:1">
+        <div class="work-main">
+          <p class="work-n">T.02</p>
+          <h3>Honeypot basse interaction</h3>
+          <p class="work-p">Un faux service, exposé exprès, qui attend qu'on vienne le frapper. Il note qui se connecte et ce qu'on essaie de lui envoyer. Je l'ai écrit en Python et je l'ai fait tourner, puis j'ai relu le journal pour voir ce qui arrive à une machine laissée ouverte.</p>
+        </div>
+        <div class="work-side">
+          <p class="stack">Python<br>service factice<br>journal des connexions</p>
+        </div>
+      </article>
+
+      <article class="work" data-reveal style="--i:2">
+        <div class="work-main">
+          <p class="work-n">T.03</p>
+          <h3>Console SIEM — interface</h3>
+          <p class="work-p">Une interface qui met les alertes et les journaux au même endroit : la liste des événements, leur niveau de gravité, et le détail de celui qui est sélectionné.</p>
+        </div>
+        <div class="work-side">
+          <p class="stack">Interface<br>alertes et journaux<br>un seul écran</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="sec" id="formation">
+    <div class="rail">
+      <span class="rail-in"><span class="rail-n">03</span><span class="rail-t">Formation</span></span>
+    </div>
+    <div class="col">
+      <h2 data-reveal style="--i:0">Formation</h2>
+
+      <ul class="edu">
+        <li data-reveal style="--i:0">
+          <p class="edu-when">2025 — 2027</p>
+          <div class="edu-what">
+            <h3>Cité des Métiers et des Compétences (CMC), Marrakech-Safi</h3>
+            <p>Infrastructure Digitale, option Cybersécurité (IDOCS). Diplôme prévu en 2027.</p>
+          </div>
+        </li>
+        <li data-reveal style="--i:1">
+          <p class="edu-when">2025</p>
+          <div class="edu-what">
+            <h3>OCP Group — stage de maintenance</h3>
+            <p>Un mois, sur la maintenance.</p>
+          </div>
+        </li>
+        <li data-reveal style="--i:2">
+          <p class="edu-when">Cisco</p>
+          <div class="edu-what">
+            <h3>Cisco Networking Academy</h3>
+            <p>Introduction to Cybersecurity, Networking Basics.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="sec" id="contact">
+    <div class="rail">
+      <span class="rail-in"><span class="rail-n">04</span><span class="rail-t">Contact</span></span>
+    </div>
+    <div class="col">
+      <h2 data-reveal style="--i:0">Contact</h2>
+      <p class="ask" data-reveal style="--i:1">Je cherche un stage du <strong>19 avril au 19 mai 2027</strong>, en supervision SOC ou en test d'intrusion. Une réponse même négative m'aide plus qu'un silence.</p>
+
+      <ul class="links">
+        <li data-reveal style="--i:0">
+          <span class="lk">Écrire</span>
+          <a class="lnk" href="mailto:ilyaselqarfi@gmail.com">ilyaselqarfi@gmail.com<span class="ar" aria-hidden="true">→</span></a>
+        </li>
+        <li data-reveal style="--i:1">
+          <span class="lk">LinkedIn</span>
+          <a class="lnk" href="https://www.linkedin.com/in/ilyas-elqarfi-901667355">linkedin.com/in/ilyas-elqarfi-901667355<span class="ar" aria-hidden="true">→</span></a>
+        </li>
+        <li data-reveal style="--i:2">
+          <span class="lk">GitHub</span>
+          <a class="lnk" href="https://github.com/digilaugh">github.com/digilaugh<span class="ar" aria-hidden="true">→</span></a>
+        </li>
+        <li data-reveal style="--i:3">
+          <span class="lk">CV</span>
+          <a class="lnk" href="cv.pdf">cv.pdf <span class="hint">(PDF, français, une page)</span><span class="ar" aria-hidden="true">→</span></a>
+        </li>
+      </ul>
+
+      <p class="colophon" data-reveal style="--i:4">Page écrite à la main en HTML, CSS et un peu de JavaScript. Pas de framework, pas d'étape de build, trois polices hébergées avec le site.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>Ilyas Elqarfi</span>
+    <span>Ben Guerir, Maroc</span>
+    <span class="foot-year">2026</span>
+  </div>
+</footer>
+
+<script src="assets/main.js" defer></script>
+</body>
+</html>
