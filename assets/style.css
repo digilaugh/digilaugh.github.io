@@ -39,8 +39,8 @@
   --muted:#83878d;
   --rule:#24282d;
   --rule-soft:#1a1e22;
-  --accent:#d99b3f;
-  --accent-soft:rgba(217,155,63,.1);
+  --accent:#85CED1;
+  --accent-soft:rgba(133,206,209,.1);
 
   /* lettres */
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -459,7 +459,7 @@ html{scroll-behavior:smooth}
 
 @media print{
   html{color-scheme:light;background:#fff}
-  :root{--bg:#fff;--text:#111;--dim:#333;--muted:#555;--rule:#bbb;--rule-soft:#ddd;--accent:#8a5a10}
+  :root{--bg:#fff;--text:#111;--dim:#333;--muted:#555;--rule:#bbb;--rule-soft:#ddd;--accent:#23666A}
   html,body{background:#fff;color:#111}
   body{font-size:10.5pt;line-height:1.5}
   main{padding:0 2mm}
